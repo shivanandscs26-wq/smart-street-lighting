@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Saheena Imthiyas",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -3.6,
+      "left": 291.8,
+      "attrs": { "color": "limegreen" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 80, "left": -229.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 29, "left": 144, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "relay1:COM", "led1:C", "black", [ "h0" ] ],
+    [ "esp:GND.2", "relay1:NO", "black", [ "v-57.6", "h120.04", "v134.4", "h28.8" ] ],
+    [ "esp:5V", "led1:A", "red", [ "h0" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h-19.2", "v182.4", "h-115.2" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-28.8", "v-29.2" ] ],
+    [ "ldr1:VCC", "esp:5V", "red", [ "h48", "v105.6" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h28.8", "v-0.4" ] ],
+    [ "ldr1:AO", "esp:VP", "green", [ "h48", "v-77.5", "h9.6" ] ],
+    [ "esp:23", "relay1:IN", "green", [ "h33.64", "v28.8" ] ]
+  ],
+  "dependencies": {}
+}
